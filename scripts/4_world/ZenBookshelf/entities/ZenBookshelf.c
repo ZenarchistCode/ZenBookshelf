@@ -13,13 +13,13 @@ class Zen_Bookshelf : Inventory_Base
 		return m_ZenIsOpen;
 	}
 
-	void Open()
+	override void Open()
 	{
 		m_ZenIsOpen = true;
 		SetSynchDirty();
 	}
 
-	void Close()
+	override void Close()
 	{
 		m_ZenIsOpen = false;
 		SetSynchDirty();
