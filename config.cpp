@@ -58,6 +58,8 @@ class CfgMods
 class CfgVehicles
 {
 	class ZenKitBoxBase;
+
+	class HouseNoDestruct;
 	class Container_Base;
 	class Inventory_Base;
 	class Book_Base;
@@ -136,6 +138,16 @@ class CfgVehicles
 		projectionTypename = "Zen_Bookshelf";
 	};
 
+	// This class will display the given p3d if the kit is added to Expansion Market Trader (instead of the box)
+	class Zen_BookshelfKit_ExpansionMarketPreview: HouseNoDestruct
+	{
+		displayName="$STR_CfgVehicles_ZenBookshelf0";
+		descriptionShort="$STR_CfgVehicles_ZenBookshelf1";
+		model = "ZenBookshelf\data\model\bookshelf.p3d";
+		hiddenSelections[] = { "texture" };
+		hiddenSelectionsTextures[] = { "ZenBookshelf\data\textures\bookshelf_co.paa" };
+	};
+
 	class Zen_Bookshelf : Inventory_Base
 	{
 		scope = 2;
@@ -145,7 +157,7 @@ class CfgVehicles
 		hiddenSelections[] = { "texture" };
 		hiddenSelectionsTextures[] = { "ZenBookshelf\data\textures\bookshelf_co.paa" };
 		//forceFarBubble = "true";
-		physLayer = "item_large";
+		physLayer = "item_large"; // item_small = won't collide physically with player, but our geometry lods will still react to bullets etc.
 		weight = 10000;
 		itemSize[] = { 10,10 };
 		itemBehaviour = 0;
